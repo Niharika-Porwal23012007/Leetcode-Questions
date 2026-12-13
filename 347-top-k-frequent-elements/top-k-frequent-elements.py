@@ -1,10 +1,10 @@
-import heapq
-from collections import Counter
-
-
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        count_map = Counter(nums)
-        return heapq.nlargest(k, count_map.keys(), key=count_map.get)
-    
+        freq_map= Counter(nums)
+        min_heap = []
+        for nums ,count in freq_map.items():
+            heapq.heappush(min_heap,(count,nums))
+            if len(min_heap) > k :
+                heapq.heappop(min_heap)
+        return[nums for count , nums in min_heap ]
         
